@@ -19,6 +19,9 @@ public class ApplicationDbContext : DbContext
     public DbSet<BookAuthors> BookAuthors { get; set; }
     public DbSet<Category> Categories { get; set; }
     public DbSet<BookCategory> BookCategories { get; set; }
+    public DbSet<AuditLog> AuditLogs { get; set; }
+    public DbSet<Review> Reviews { get; set; }
+    public DbSet<Inventory> Inventories { get; set; }
 
 
 
@@ -31,7 +34,7 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<BookAuthors>(entity =>
         {
             entity.HasKey(ba => new { ba.BookId, ba.AuthorId });
-            
+
             // Prevent deleting Author if books exist
             entity.HasOne(ba => ba.Author)
                 .WithMany(a => a.BookAuthors)
@@ -42,7 +45,7 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<BookCategory>(entity =>
         {
             entity.HasKey(bc => new { bc.BookId, bc.CategoryId });
-            
+
             // Prevent deleting Category if books exist
             entity.HasOne(bc => bc.Category)
                 .WithMany(c => c.BookCategories)
@@ -73,6 +76,7 @@ public class ApplicationDbContext : DbContext
                 .WithMany()
                 .HasForeignKey(b => b.OrganizationId)
                 .OnDelete(DeleteBehavior.Restrict);
+            entity.HasIndex(b => new { b.ISBN, b.OrganizationId }).IsUnique();
         });
 
         modelBuilder.Entity<Category>(entity =>
@@ -81,6 +85,42 @@ public class ApplicationDbContext : DbContext
                 .WithMany()
                 .HasForeignKey(c => c.OrganizationId)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+
+        // Audit log
+        modelBuilder.Entity<AuditLog>(entity =>
+        {
+            entity.HasKey(a => a.Id);
+            entity.HasIndex(a => a.UserId);
+            entity.HasIndex(a => a.Timestamp);
+        });
+
+        // Review
+        modelBuilder.Entity<Review>(entity =>
+        {
+            entity.HasKey(r => r.Id);
+            entity.HasIndex(r => new { r.BookId, r.UserId }).IsUnique();
+        });
+
+        // Inventory
+        modelBuilder.Entity<Inventory>(entity =>
+        {
+            entity.HasKey(i => i.Id);
+            entity.HasIndex(i => new { i.BookId, i.StoreId }).IsUnique();
+            
+            entity.HasOne(i => i.Book)
+                .WithMany()
+                 .HasForeignKey(i => i.BookId) 
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(i => i.Store)
+                .WithMany()
+                .HasForeignKey(i => i.StoreId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(i => i.BookId);
+            entity.HasIndex(i => i.StoreId);
         });
     }
 }
