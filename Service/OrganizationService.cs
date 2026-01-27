@@ -3,6 +3,7 @@ using CrudApi.Helpers;
 using CrudApi.Model.Dto;
 using CrudApi.Model.Entity;
 using CrudApi.Model.Enum;
+using CrudApi.Interfaces.Services;
 using Microsoft.EntityFrameworkCore;
 
 
@@ -41,11 +42,8 @@ public class OrganizationService : IOrganizationService
             if (!string.IsNullOrWhiteSpace(search)) query = query.Where(o => o.Name.ToLower().Contains(search.ToLower()));
 
             if (type.HasValue) query = query.Where(o => o.Type == type.Value);
-
-            var organizations = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
             var total = await query.CountAsync();
             var skip = (page - 1) * pageSize;
-
             var orgs = await query.Skip(skip).Take(pageSize)
                  .Select(o => new OrganizationResponseDto
                  {

@@ -17,14 +17,8 @@ bld/
 
 ## Visual Studio cache/options directory
 .vs/
-.vscode/
 
 ## Visual Studio Code
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
 *.code-workspace
 
 ## Rider
@@ -187,11 +181,6 @@ MigrationBackup/
 FodyWeavers.xsd
 
 ## VS Code files for those working on multiple tools
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
 *.code-workspace
 
 ## Local History for Visual Studio Code
@@ -238,3 +227,6 @@ appsettings.*.Production.json
 *.pfx
 *.key
 *.cert
+temp_auto_push.bat
+temp_interactive_push.bat
+.gitignore

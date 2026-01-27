@@ -3,7 +3,7 @@ using CrudApi.Helpers;
 using CrudApi.Model.Dto;
 using CrudApi.Model.Enum;
 
-namespace CrudApi.Service;
+namespace CrudApi.Interfaces.Services;
 
 public interface IOrganizationService
 {

@@ -1,6 +1,7 @@
 using CrudApi.Helpers;
+using CrudApi.Interfaces.Services;
 using CrudApi.Model.Dto;
-using CrudApi.Service;
+using CrudApi.Model.Enum;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CrudApi.Controller;
@@ -26,12 +27,17 @@ public class OrganizationController : ControllerBase
 
     // GET: api/Organization
     [HttpGet]
-    public async Task<ActionResult<BaseResponse<PaginatedResponse<OrganizationResponseDto>>>> GetAllOrganizations()
+    public async Task<ActionResult<BaseResponse<PaginatedResponse<OrganizationResponseDto>>>> GetAllOrganizations(
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 10,
+        [FromQuery] string search = "",
+        [FromQuery] OrganizationType? type = null
+    )
     {
 
         try
         {
-            var organizations = await _organizationService.GetAllOrganizationsAsync();
+            var organizations = await _organizationService.GetAllOrganizationsAsync(page, pageSize, search, type);
             return Ok(BaseResponse<PaginatedResponse<OrganizationResponseDto>>.SuccessResponse(organizations, "Organizations retrieved successfully", 200));
         }
         catch (Exception ex)
